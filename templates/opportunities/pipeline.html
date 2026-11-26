@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Sales pipeline{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3">Sales pipeline</h1><a class="btn btn-primary" href="{% url 'opportunity_create' %}">Add opportunity</a></div>
+<div class="row g-3">{% for group in groups %}<div class="col-sm-6 col-xl-4"><section class="card h-100"><div class="card-header d-flex justify-content-between"><strong>{{ group.label }}</strong><span class="badge text-bg-primary">{{ group.total|floatformat:2 }}</span></div><div class="list-group list-group-flush">{% for item in group.items %}<a class="list-group-item list-group-item-action" href="{% url 'opportunity_edit' item.pk %}"><strong>{{ item }}</strong><br><span class="text-secondary">{{ item.expected_value }}{% if item.close_date %} · {{ item.close_date }}{% endif %}</span></a>{% empty %}<div class="list-group-item text-secondary">No opportunities</div>{% endfor %}</div></section></div>{% endfor %}</div>
+{% endblock %}

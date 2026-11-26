@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ lead.name }}{% endblock %}
+{% block content %}
+<div class="mb-3"><a href="{% url 'lead_list' %}">Leads</a><h1 class="h3 mt-2">{{ lead.name }}</h1><p class="text-secondary">{{ lead.email }} · {{ lead.get_source_display }} · {{ lead.get_status_display }}{% if lead.assigned_to %} · Assigned to {{ lead.assigned_to }}{% endif %}</p><a class="btn btn-outline-primary" href="{% url 'lead_edit' lead.pk %}">Edit lead</a></div>
+<section class="card"><div class="card-header">Notes</div><div class="card-body">{% for note in notes %}<p>{{ note.text }} <small class="text-secondary">— {{ note.created_by|default:"Unknown" }} · {{ note.created_on }}</small></p>{% empty %}<p class="text-secondary">No notes yet.</p>{% endfor %}<form method="post" action="{% url 'note_add' 'lead' lead.pk %}">{% csrf_token %}<textarea class="form-control" name="text" required></textarea><button class="btn btn-sm btn-primary mt-2">Add note</button></form></div></section>
+{% endblock %}

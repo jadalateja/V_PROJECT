@@ -1,0 +1,8 @@
+body { background: #f5f7fb; color: #172033; }
+.navbar { box-shadow: 0 2px 8px #13254b26; }
+.card { border: 1px solid #e4e9f2; border-radius: .75rem; }
+.summary-card { height: 100%; }
+.summary-card .display-6 { font-weight: 650; color: #163d8f; }
+.table { vertical-align: middle; }
+.form-control, .form-select { border-color: #d7deea; }
+.form-control:focus, .form-select:focus { border-color: #6795f5; box-shadow: 0 0 0 .2rem #2563eb20; }

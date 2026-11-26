@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="mb-4"><h1 class="h3 mb-1">Good day, {{ user.first_name|default:user.username }}</h1><p class="text-secondary mb-0">Your CRM overview</p></div>
+<div class="row g-3 mb-4">
+{% if support_dashboard %}
+<div class="col-6 col-xl-4"><div class="card summary-card"><div class="card-body"><div class="text-secondary">Customers with assigned tickets</div><div class="display-6">{{ total_customers }}</div></div></div></div>
+<div class="col-6 col-xl-4"><div class="card summary-card"><div class="card-body"><div class="text-secondary">Open assigned tickets</div><div class="display-6">{{ open_tickets }}</div></div></div></div>
+{% else %}
+<div class="col-6 col-xl-3"><div class="card summary-card"><div class="card-body"><div class="text-secondary">Customers</div><div class="display-6">{{ total_customers }}</div></div></div></div>
+<div class="col-6 col-xl-3"><div class="card summary-card"><div class="card-body"><div class="text-secondary">New leads</div><div class="display-6">{{ new_leads }}</div></div></div></div>
+<div class="col-6 col-xl-3"><div class="card summary-card"><div class="card-body"><div class="text-secondary">Open opportunities</div><div class="display-6">{{ open_opportunities }}</div></div></div></div>
+<div class="col-6 col-xl-3"><div class="card summary-card"><div class="card-body"><div class="text-secondary">Open tickets</div><div class="display-6">{{ open_tickets }}</div></div></div></div>
+{% endif %}
+<div class="col-6 col-xl-3"><div class="card summary-card"><div class="card-body"><div class="text-secondary">Pending tasks</div><div class="display-6">{{ pending_tasks }}</div><a href="{% url 'activity_list' %}">View activities</a></div></div></div>
+</div>
+{% if sales_dashboard %}<div class="row g-3"><div class="col-lg-4"><section class="card"><div class="card-header">Leads by source</div><div class="card-body"><canvas id="sourceChart"></canvas></div></section></div><div class="col-lg-4"><section class="card"><div class="card-header">Pipeline value by stage</div><div class="card-body"><canvas id="pipelineChart"></canvas></div></section></div><div class="col-lg-4"><section class="card"><div class="card-header">Monthly sales</div><div class="card-body"><canvas id="salesChart"></canvas></div></section></div></div>{% endif %}
+{% endblock %}
+{% block scripts %}{% if sales_dashboard %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+const sources = {{ sources_json|safe }}, stages = {{ stages_json|safe }}, sales = {{ sales_json|safe }};
+function draw(id, type, data, label) { new Chart(document.getElementById(id), {type, data:{labels:data.labels,datasets:[{label,data:data.values,backgroundColor:["#2563eb","#14b8a6","#f59e0b","#ef4444","#8b5cf6","#0ea5e9"]}]}, options:{responsive:true, maintainAspectRatio:true}}); }
+draw("sourceChart","doughnut",sources,"Leads");
+draw("pipelineChart","bar",stages,"Expected value");
+draw("salesChart","line",sales,"Sales");
+</script>{% endif %}{% endblock %}
